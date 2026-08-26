@@ -15,7 +15,7 @@ const mockJobs: Job[] = [
     company: 'TechCorp', 
     location: 'Remote', 
     type: 'Full-time', 
-    description: 'Looking for a React and Next.js developer.' 
+    description: 'Looking for a React.js developer.' 
   },
   { 
     id: '2', 
@@ -23,7 +23,7 @@ const mockJobs: Job[] = [
     company: 'DataSystems', 
     location: 'New York', 
     type: 'Contract', 
-    description: 'Node.js and PostgreSQL expert needed.' 
+    description: '.NET and PostgreSQL expert needed.' 
   },
   { 
     id: '3', 
@@ -31,7 +31,7 @@ const mockJobs: Job[] = [
     company: 'StartupInc', 
     location: 'San Francisco', 
     type: 'Full-time', 
-    description: 'React and Python stack.' 
+    description: 'React and .NET stack.' 
   },
 ];
 

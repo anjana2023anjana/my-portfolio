@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import ProjectCard from "@/src/components/ProjectCard";
 import ContactForm from "@/src/components/ContactForm";
 import {
   Terminal, Code, Database, Layout, Server, Cpu,
   Download, Mail, Phone, Briefcase, GraduationCap,
-  ArrowRight, Zap, Globe, Award, User
+  ArrowRight, Zap, Globe, Award
 } from "lucide-react";
 
 export default function Home() {
@@ -16,7 +17,7 @@ export default function Home() {
     {
       title: "ERP Machines Maintenance AI",
       description: "AI chatbot-driven machine maintenance system to automate fault detection and scheduling. Built intelligent tracking and reporting features reducing manual intervention.",
-      tags: ["React.js", "Next.js", "PostgreSQL", "AI/Chatbot"],
+      tags: ["React.js", "PostgreSQL", "AI/Chatbot"],
       link: "#",
       icon: <Cpu className="w-5 h-5" />,
       categories: ["ai", "erp"],
@@ -63,10 +64,10 @@ export default function Home() {
   ];
 
   const skillCategories = [
-    { category: "Frontend", dot: "bg-sky-400", badgeClass: "bg-sky-50 text-sky-700 border-sky-200", skills: ["HTML5", "CSS3", "JavaScript", "React.js", "Next.js", "Tailwind CSS"] },
-    { category: "Backend",  dot: "bg-emerald-400", badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200", skills: ["C#", ".NET", "Node.js", "REST API"] },
-    { category: "Database", dot: "bg-amber-400", badgeClass: "bg-amber-50 text-amber-700 border-amber-200", skills: ["MySQL", "PostgreSQL", "Oracle"] },
-    { category: "Tools",    dot: "bg-violet-400", badgeClass: "bg-violet-50 text-violet-700 border-violet-200", skills: ["Git", "GitHub", "VS Code"] },
+    { category: "Frontend", dot: "bg-sky-400", badgeClass: "bg-sky-50 text-sky-700 border-sky-200", skills: ["HTML5", "CSS3", "JavaScript", "React.js", "Tailwind CSS"] },
+    { category: "Backend",  dot: "bg-emerald-400", badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200", skills: ["C#", ".NET", "REST API"] },
+    { category: "Database", dot: "bg-amber-400", badgeClass: "bg-amber-50 text-amber-700 border-amber-200", skills: ["PostgreSQL", "Oracle"] },
+    { category: "Tools",    dot: "bg-violet-400", badgeClass: "bg-violet-50 text-violet-700 border-violet-200", skills: ["Git", "VS Code"] },
   ];
 
   const stats = [
@@ -183,21 +184,12 @@ export default function Home() {
                 </circle>
 
                 {/* Server -> Database Line */}
-                <path d="M 60 50 C 67 50, 67 24.67, 74 24.67" stroke="rgba(245, 158, 11, 0.25)" strokeWidth="0.5" strokeDasharray="2 2" className="animate-flow-dash" />
+                <path d="M 60 50 L 74 50" stroke="rgba(245, 158, 11, 0.25)" strokeWidth="0.5" strokeDasharray="2 2" className="animate-flow-dash" />
                 <circle r="0.9" fill="#f59e0b" filter="url(#glow-amber)">
-                  <animateMotion dur="2.8s" repeatCount="indefinite" path="M 60 50 C 67 50, 67 24.67, 74 24.67" />
+                  <animateMotion dur="2.8s" repeatCount="indefinite" path="M 60 50 L 74 50" />
                 </circle>
                 <circle r="0.9" fill="#f59e0b" filter="url(#glow-amber)">
-                  <animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite" path="M 60 50 C 67 50, 67 24.67, 74 24.67" />
-                </circle>
-
-                {/* Server -> Node.js Backend Line */}
-                <path d="M 60 50 C 67 50, 67 75.33, 74 75.33" stroke="rgba(139, 92, 246, 0.25)" strokeWidth="0.5" strokeDasharray="2 2" className="animate-flow-dash" />
-                <circle r="0.9" fill="#8b5cf6" filter="url(#glow-violet)">
-                  <animateMotion dur="2.5s" repeatCount="indefinite" path="M 60 50 C 67 50, 67 75.33, 74 75.33" />
-                </circle>
-                <circle r="0.9" fill="#8b5cf6" filter="url(#glow-violet)">
-                  <animateMotion dur="2.5s" begin="1.25s" repeatCount="indefinite" path="M 60 50 C 67 50, 67 75.33, 74 75.33" />
+                  <animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite" path="M 60 50 L 74 50" />
                 </circle>
               </svg>
 
@@ -206,7 +198,7 @@ export default function Home() {
                 <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-sky-50 dark:bg-sky-950/20 flex items-center justify-center mb-1 sm:mb-1.5 shadow-sm flex-shrink-0">
                   <Layout className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-500" />
                 </div>
-                <p className="text-[8px] sm:text-[10px] font-black text-slate-800 dark:text-slate-200 tracking-tight leading-none text-center">React / Next</p>
+                <p className="text-[8px] sm:text-[10px] font-black text-slate-800 dark:text-slate-200 tracking-tight leading-none text-center">React.js</p>
                 <span className="text-[6px] sm:text-[7px] font-black bg-sky-500/10 text-sky-600 dark:text-sky-400 px-1 py-0.5 rounded uppercase tracking-wider mt-1 sm:mt-1.5 inline-block">Frontend</span>
               </div>
 
@@ -219,22 +211,13 @@ export default function Home() {
                 <span className="text-[6px] sm:text-[7px] font-black bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-1 py-0.5 rounded uppercase tracking-wider mt-1 sm:mt-1.5 inline-block">Gateway</span>
               </div>
 
-              {/* NODE 3: Database Storage (Top Right) */}
-              <div className="absolute right-[4%] top-[10%] w-[22%] aspect-square p-2 sm:p-3 rounded-2xl bg-white/70 dark:bg-slate-900/60 backdrop-blur-md border border-slate-200/50 dark:border-white/10 hover:border-brand-400/40 shadow-md flex flex-col items-center justify-center hover:scale-105 hover:-translate-y-[12%] transition-all duration-300 z-10 animate-float" style={{ animationDelay: "1.6s" }}>
+              {/* NODE 3: Database Storage (Right Center) */}
+              <div className="absolute right-[4%] top-[50%] -translate-y-1/2 w-[22%] aspect-square p-2 sm:p-3 rounded-2xl bg-white/70 dark:bg-slate-900/60 backdrop-blur-md border border-slate-200/50 dark:border-white/10 hover:border-brand-400/40 shadow-md flex flex-col items-center justify-center hover:scale-105 hover:-translate-y-[52%] transition-all duration-300 z-10 animate-float" style={{ animationDelay: "1.6s" }}>
                 <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-amber-50 dark:bg-amber-950/20 flex items-center justify-center mb-1 sm:mb-1.5 shadow-sm flex-shrink-0">
                   <Database className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-500" />
                 </div>
                 <p className="text-[8px] sm:text-[10px] font-black text-slate-800 dark:text-slate-200 tracking-tight leading-none">Postgres</p>
                 <span className="text-[6px] sm:text-[7px] font-black bg-amber-500/10 text-amber-600 dark:text-amber-400 px-1 py-0.5 rounded uppercase tracking-wider mt-1 sm:mt-1.5 inline-block">Database</span>
-              </div>
-
-              {/* NODE 4: Node.js Backend Service (Bottom Right) */}
-              <div className="absolute right-[4%] bottom-[10%] w-[22%] aspect-square p-2 sm:p-3 rounded-2xl bg-white/70 dark:bg-slate-900/60 backdrop-blur-md border border-slate-200/50 dark:border-white/10 hover:border-brand-400/40 shadow-md flex flex-col items-center justify-center hover:scale-105 hover:translate-y-[2%] transition-all duration-300 z-10 animate-float" style={{ animationDelay: "2.4s" }}>
-                <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-violet-50 dark:bg-violet-950/20 flex items-center justify-center mb-1 sm:mb-1.5 shadow-sm flex-shrink-0">
-                  <Terminal className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-violet-500 animate-pulse" />
-                </div>
-                <p className="text-[8px] sm:text-[10px] font-black text-slate-800 dark:text-slate-200 tracking-tight leading-none text-center">Node.js</p>
-                <span className="text-[6px] sm:text-[7px] font-black bg-violet-500/10 text-violet-600 dark:text-violet-400 px-1 py-0.5 rounded uppercase tracking-wider mt-1 sm:mt-1.5 inline-block">Backend</span>
               </div>
 
               {/* Status Hub */}
@@ -276,21 +259,12 @@ export default function Home() {
                 </circle>
 
                 {/* Server -> Database Line */}
-                <path d="M 50 59.5 C 50 66, 20 66, 20 72.5" stroke="rgba(245, 158, 11, 0.25)" strokeWidth="0.5" strokeDasharray="2 2" className="animate-flow-dash" />
+                <path d="M 50 59.5 L 50 72.5" stroke="rgba(245, 158, 11, 0.25)" strokeWidth="0.5" strokeDasharray="2 2" className="animate-flow-dash" />
                 <circle r="0.9" fill="#f59e0b" filter="url(#glow-amber-m)">
-                  <animateMotion dur="2.8s" repeatCount="indefinite" path="M 50 59.5 C 50 66, 20 66, 20 72.5" />
+                  <animateMotion dur="2.8s" repeatCount="indefinite" path="M 50 59.5 L 50 72.5" />
                 </circle>
                 <circle r="0.9" fill="#f59e0b" filter="url(#glow-amber-m)">
-                  <animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite" path="M 50 59.5 C 50 66, 20 66, 20 72.5" />
-                </circle>
-
-                {/* Server -> Node.js Backend Line */}
-                <path d="M 50 59.5 C 50 66, 79 66, 79 72.5" stroke="rgba(139, 92, 246, 0.25)" strokeWidth="0.5" strokeDasharray="2 2" className="animate-flow-dash" />
-                <circle r="0.9" fill="#8b5cf6" filter="url(#glow-violet-m)">
-                  <animateMotion dur="2.5s" repeatCount="indefinite" path="M 50 59.5 C 50 66, 79 66, 79 72.5" />
-                </circle>
-                <circle r="0.9" fill="#8b5cf6" filter="url(#glow-violet-m)">
-                  <animateMotion dur="2.5s" begin="1.25s" repeatCount="indefinite" path="M 50 59.5 C 50 66, 79 66, 79 72.5" />
+                  <animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite" path="M 50 59.5 L 50 72.5" />
                 </circle>
               </svg>
 
@@ -299,7 +273,7 @@ export default function Home() {
                 <div className="w-6 h-6 rounded-lg bg-sky-50 dark:bg-sky-950/20 flex items-center justify-center mb-1 shadow-sm flex-shrink-0">
                   <Layout className="w-3.5 h-3.5 text-sky-500" />
                 </div>
-                <p className="text-[8px] font-black text-slate-800 dark:text-slate-200 tracking-tight leading-none text-center">React / Next</p>
+                <p className="text-[8px] font-black text-slate-800 dark:text-slate-200 tracking-tight leading-none text-center">React.js</p>
                 <span className="text-[6px] font-black bg-sky-500/10 text-sky-600 dark:text-sky-400 px-1 py-0.5 rounded uppercase tracking-wider mt-1 inline-block">Frontend</span>
               </div>
 
@@ -312,22 +286,13 @@ export default function Home() {
                 <span className="text-[6px] font-black bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-1 py-0.5 rounded uppercase tracking-wider mt-1 inline-block">Gateway</span>
               </div>
 
-              {/* NODE 3: Database Storage (Bottom Left) */}
-              <div className="absolute left-[8%] bottom-[8%] w-[26%] aspect-square p-2 rounded-2xl bg-white/70 dark:bg-slate-900/60 backdrop-blur-md border border-slate-200/50 dark:border-white/10 hover:border-brand-400/40 shadow-md flex flex-col items-center justify-center hover:scale-105 hover:-translate-y-1 transition-all duration-300 z-10 animate-float" style={{ animationDelay: "1.6s" }}>
+              {/* NODE 3: Database Storage (Bottom Center) */}
+              <div className="absolute left-1/2 -translate-x-1/2 bottom-[8%] w-[26%] aspect-square p-2 rounded-2xl bg-white/70 dark:bg-slate-900/60 backdrop-blur-md border border-slate-200/50 dark:border-white/10 hover:border-brand-400/40 shadow-md flex flex-col items-center justify-center hover:scale-105 hover:-translate-y-1 transition-all duration-300 z-10 animate-float" style={{ animationDelay: "1.6s" }}>
                 <div className="w-6 h-6 rounded-lg bg-amber-50 dark:bg-amber-950/20 flex items-center justify-center mb-1 shadow-sm flex-shrink-0">
                   <Database className="w-3.5 h-3.5 text-amber-500" />
                 </div>
                 <p className="text-[8px] font-black text-slate-800 dark:text-slate-200 tracking-tight leading-none">Postgres</p>
                 <span className="text-[6px] font-black bg-amber-500/10 text-amber-600 dark:text-amber-400 px-1 py-0.5 rounded uppercase tracking-wider mt-1 inline-block">Database</span>
-              </div>
-
-              {/* NODE 4: Node.js Backend Service (Bottom Right) */}
-              <div className="absolute right-[8%] bottom-[8%] w-[26%] aspect-square p-2 rounded-2xl bg-white/70 dark:bg-slate-900/60 backdrop-blur-md border border-slate-200/50 dark:border-white/10 hover:border-brand-400/40 shadow-md flex flex-col items-center justify-center hover:scale-105 hover:-translate-y-1 transition-all duration-300 z-10 animate-float" style={{ animationDelay: "2.4s" }}>
-                <div className="w-6 h-6 rounded-lg bg-violet-50 dark:bg-violet-950/20 flex items-center justify-center mb-1 shadow-sm flex-shrink-0">
-                  <Terminal className="w-3.5 h-3.5 text-violet-500 animate-pulse" />
-                </div>
-                <p className="text-[8px] font-black text-slate-800 dark:text-slate-200 tracking-tight leading-none text-center">Node.js</p>
-                <span className="text-[6px] font-black bg-violet-500/10 text-violet-600 dark:text-violet-400 px-1 py-0.5 rounded uppercase tracking-wider mt-1 inline-block">Backend</span>
               </div>
 
               {/* Status Hub */}
@@ -387,8 +352,12 @@ export default function Home() {
                 {/* Photo container */}
                 <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-slate-200/50 dark:border-white/10 bg-slate-100/50 dark:bg-slate-800/20 flex items-center justify-center shadow-inner group-hover:-translate-y-1 transition-transform duration-300">
                   <div className="flex flex-col items-center justify-center text-slate-400 dark:text-slate-600 gap-2">
-                    <User className="w-16 h-16 stroke-[1.5]" />
-                    <span className="text-[10px] font-black uppercase tracking-widest opacity-60">Photo Slot</span>
+                    <Image
+                      src="/anjana-profile.jpg"
+                      alt="Anjana A"
+                      fill
+                      className="h-full w-full object-cover object-center"
+                    />
                   </div>
                   {/* Floating Pulsing Status Tag */}
                   <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-100 dark:border-white/5 shadow-sm">
@@ -425,10 +394,8 @@ export default function Home() {
 
                   <div className="space-y-4 text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
                     <p>
-                      Hello! I'm Anjana, a developer specialized in creating enterprise business portals, dye management systems, and machine intelligence tools. My tech stack includes{" "}
-                      <span className="font-bold text-slate-900 dark:text-white bg-brand-50 dark:bg-brand-900/30 px-1.5 py-0.5 rounded-md">React.js</span>,{" "}
-                      <span className="font-bold text-slate-900 dark:text-white bg-brand-50 dark:bg-brand-900/30 px-1.5 py-0.5 rounded-md">Next.js</span>,{" "}
-                      <span className="font-bold text-slate-900 dark:text-white bg-brand-50 dark:bg-brand-900/30 px-1.5 py-0.5 rounded-md">Node.js</span>, and{" "}
+                      Hello! I&apos;m Anjana, a developer specialized in creating enterprise business portals, dye management systems, and machine intelligence tools. My tech stack includes{" "}
+                      <span className="font-bold text-slate-900 dark:text-white bg-brand-50 dark:bg-brand-900/30 px-1.5 py-0.5 rounded-md">React.js</span> and{" "}
                       <span className="font-bold text-slate-900 dark:text-white bg-brand-50 dark:bg-brand-900/30 px-1.5 py-0.5 rounded-md">C# .NET</span>.
                     </p>
                     <p>
@@ -561,7 +528,7 @@ export default function Home() {
                   {[
                     "Developed responsive, mobile-first frontend applications using React.js, improving UI performance.",
                     "Architected and deployed scalable RESTful backend APIs enabling seamless data flow.",
-                    "Designed, normalized, and managed schemas in MySQL and PostgreSQL ensuring data integrity.",
+                    "Designed, normalized, and managed schemas in PostgreSQL ensuring data integrity.",
                     "Built and delivered AI-integrated web applications and intelligent dashboards for business automation.",
                   ].map((point, i) => (
                     <div key={i} className="relative">
